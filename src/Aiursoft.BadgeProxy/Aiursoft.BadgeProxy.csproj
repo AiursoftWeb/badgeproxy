@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <Version>10.0.0</Version>
+    <Version>10.0.1</Version>
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>badgeproxy</AssemblyName>
     <RootNamespace>Aiursoft.BadgeProxy</RootNamespace>
@@ -25,8 +25,8 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
-    <InternalsVisibleTo Include="Aiursoft.BadgeProxy.Tests" />
-    <PackageReference Include="Aiursoft.CommandFramework" Version="10.0.19" />
+    <InternalsVisibleTo Include="Aiursoft.BadgeProxy.Tests"></InternalsVisibleTo>
+    <PackageReference Include="Aiursoft.CommandFramework" Version="10.0.20" />
     <None Include="../../README.md" Pack="true" PackagePath="." />
   </ItemGroup>
 </Project>
