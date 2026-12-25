@@ -85,4 +85,36 @@ public class SvgBadgeTests
         Assert.IsTrue(svg.Contains("&lt;script&gt;"));
         Assert.IsTrue(svg.Contains("val&amp;1"));
     }
+
+    [TestMethod]
+    [DataRow("running", "#007ec6")]
+    [DataRow("pending", "#dfb317")]
+    [DataRow("manual", "#dfb317")]
+    [DataRow("scheduled", "#dfb317")]
+    [DataRow("waiting_for_resource", "#dfb317")]
+    [DataRow("canceled", "#9f9f9f")]
+    [DataRow("skipped", "#9f9f9f")]
+    [DataRow("created", "#9f9f9f")]
+    [DataRow("preparing", "#9f9f9f")]
+    [DataRow("custom", "#007ec6")]
+    public void TestRenderPipelineStatuses(string status, string expectedColor)
+    {
+        var svg = SvgBadge.Render("pipeline", status);
+        Assert.IsTrue(svg.Contains(status));
+        Assert.IsTrue(svg.Contains(expectedColor));
+    }
+
+    [TestMethod]
+    [DataRow("95.0%", "#4c1")]
+    [DataRow("90.0%", "#a3c51c")]
+    [DataRow("75.0%", "#dfb317")]
+    [DataRow("74.99%", "#e05d44")]
+    [DataRow("not-a-number%", "#9f9f9f")]
+    [DataRow("85", "#9f9f9f")]
+    public void TestRenderCoverageBoundariesAndInvalidFormats(string value, string expectedColor)
+    {
+        var svg = SvgBadge.Render("coverage", value);
+        Assert.IsTrue(svg.Contains(value));
+        Assert.IsTrue(svg.Contains(expectedColor));
+    }
 }
